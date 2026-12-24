@@ -1,0 +1,11 @@
+# Certificate and signing materials must never be committed
+*.p12
+*.pem
+*.cer
+*.p8
+*.mobileprovision
+*.provisionprofile
+certificates/
+.env
+*.ipa
+build/
