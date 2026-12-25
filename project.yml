@@ -1,0 +1,41 @@
+name: DeepalDashboard
+options:
+  bundleIdPrefix: com.duos9
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DeepalDashboard:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    dependencies: [{target: DeepalWidget}]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: 深蓝仪表路线
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duos9.sign
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  DeepalWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: 深蓝电量
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.duos9.sign.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO

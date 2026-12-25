@@ -1,0 +1,19 @@
+name: iOS unsigned IPA
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - run: |
+          xcodebuild -project DeepalDashboard.xcodeproj -scheme DeepalDashboard \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DeepalDashboard.app Payload/
+          zip -r DeepalDashboard-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeepalDashboard-unsigned
+          path: DeepalDashboard-unsigned.ipa
