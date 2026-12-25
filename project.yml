@@ -8,7 +8,9 @@ targets:
     type: application
     platform: iOS
     sources:
-      - App
+      - path: App
+        excludes:
+          - Assets.xcassets
       - Shared
       - path: App/Assets.xcassets
         buildPhase: resources
