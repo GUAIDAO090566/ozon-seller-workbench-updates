@@ -7,8 +7,7 @@ targets:
   DeepalDashboard:
     type: application
     platform: iOS
-    sources: [App, Shared]
-    resources: [App/Assets.xcassets]
+    sources: [App, Shared, App/Assets.xcassets]
     dependencies: [{target: DeepalWidget}]
     info:
       path: App/Info.plist
